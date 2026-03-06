@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia Bajo Las Estrellas ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Special+Elite&display=swap');
+
+body{
+    margin:0;
+    overflow-x:hidden;
+    background:black;
+    color:#f5e6cc;
+    font-family:'Cinzel', serif;
+}
+
+/* GALAXIA */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-3;
+}
+
+/* NEBULOSA */
+.nebula{
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(255,0,150,0.2), transparent 70%);
+    filter:blur(120px);
+    animation:float 20s infinite alternate ease-in-out;
+    z-index:-2;
+}
+.nebula:nth-child(2){
+    background:radial-gradient(circle, rgba(0,150,255,0.2), transparent 70%);
+    left:50%;
+    animation-duration:25s;
+}
+
+@keyframes float{
+    from{transform:translate(-100px,-50px);}
+    to{transform:translate(100px,80px);}
+}
+
+.chat-box{
+background:#111;
+padding:20px;
+border-radius:10px;
+max-width:450px;
+margin:40px auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.msg{
+padding:10px 15px;
+border-radius:15px;
+max-width:70%;
+}
+
+.alberto{
+background:#f5e6cc;
+color:#000;
+align-self:flex-start;
+}
+
+.emmi{
+background:#ffb6c1;
+color:#000;
+align-self:flex-end;
+}
+
+/* GRANO */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+    opacity:0.15;
+    z-index:-1;
+}
+
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.playlist{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+h1{
+    font-size:3em;
+    letter-spacing:3px;
+}
+
+.heart{
+    font-size:90px;
+    animation:beat 1.5s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+}
+
+/* MESES */
+.timeline{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.month{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:2px solid #f5e6cc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.month:hover{
+    background:#f5e6cc;
+    color:black;
+}
+
+.quiz-box{
+    max-width:500px;
+    margin:40px auto;
+    padding:30px;
+    border:1px solid #f5e6cc;
+}
+
+.quiz-buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.cerrarModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #3a2c1a;
+    transition: 0.3s;
+}
+
+.cerrarModal:hover {
+    color: red;
+}
+
+.quiz-buttons button{
+    padding:10px 20px;
+}
+
+/* CARTA */
+.letter{
+    max-width:500px;
+    margin:40px auto;
+    padding:30px;
+    background:#fdf6e3;
+    color:#3a2c1a;
+    font-family:'Special Elite', cursive;
+    border-radius:5px;
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+    display:none;
+}
+
+/* POLAROID FLOTANTE */
+.polaroid{
+    position:fixed;
+    width:150px;
+    background:white;
+    padding:10px;
+    transform:rotate(-5deg);
+    animation:floatPhoto 6s infinite ease-in-out;
+}
+
+@keyframes floatPhoto{
+    0%,100%{transform:translateY(0) rotate(-5deg);}
+    50%{transform:translateY(-20px) rotate(-3deg);}
+}
+
+button{
+    padding:10px 20px;
+    background:transparent;
+    border:1px solid #f5e6cc;
+    color:#f5e6cc;
+    cursor:pointer;
+    margin:10px;
+}
+
+body.oculto{
+    opacity:0;
+    transition:2s ease;
+}
+
+#constelacion{
+    position:fixed;
+    top:20%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:22px;
+    letter-spacing:3px;
+    opacity:0.15;
+    pointer-events:none;
+    animation:fadeConst 6s infinite alternate;
+    z-index: -1;
+}
+
+#modalSecreto{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.love-card{
+    padding:20px 30px;
+    border:1px solid #f5e6cc;
+    cursor:pointer;
+    transition:0.4s;
+    font-size:18px;
+    letter-spacing:2px;
+    position:relative;
+    overflow:hidden;
+}
+
+.abrazo{
+    width: 220px;   /* más grande */
+}
+
+.love-card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent);
+    transition:0.6s;
+}
+
+.carta-container{
+    margin-top:40px;
+}
+
+.sobre{
+    width:250px;
+    height:150px;
+    border:2px solid #f5e6cc;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    position:relative;
+    transition:0.6s;
+    background:rgba(255,255,255,0.05);
+}
+
+.sobre:hover{
+    transform:scale(1.05);
+}
+
+.sello{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+
+
+.carta-final{
+    max-width:600px;
+    margin:40px auto;
+    padding:40px;
+    background:#fdf6e3;
+    color:#3a2c1a;
+    font-family:'Special Elite', cursive;
+    border-radius:5px;
+    box-shadow:0 0 40px rgba(255,255,255,0.3);
+    display:none;
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.love-card:hover::after{
+    left:100%;
+}
+
+.love-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+.love-card{
+    padding:20px 30px;
+    border:1px solid #f5e6cc;
+    cursor:pointer;
+    transition:0.4s;
+    font-size:18px;
+    letter-spacing:2px;
+}
+
+.love-card:hover{
+    background:#f5e6cc;
+    color:black;
+    transform:scale(1.05);
+}
+
+.love-text{
+    max-width:500px;
+    margin:40px auto;
+    padding:30px;
+    background:#fdf6e3;
+    color:#3a2c1a;
+    font-family:'Special Elite', cursive;
+    display:none;
+    border-radius:5px;
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+}
+
+#pixelScene{
+    position: relative;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#pixelScene img{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+}
+
+#boy{
+    left: 15%;
+}
+
+#girl{
+    right: 15%;
+}
+
+/* Salto */
+.jump{
+    animation:jump 0.6s infinite;
+}
+
+@keyframes jump{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-25px);}
+}
+
+/* Caminar al centro */
+.walkBoy{
+    animation:walkBoy 2s forwards ease-in-out;
+}
+
+.walkGirl{
+    animation:walkGirl 2s forwards ease-in-out;
+}
+
+@keyframes walkBoy{
+    from{ left: 15%; }
+    to{ left: 45%; }
+}
+
+@keyframes walkGirl{
+    from{ right: 15%; }
+    to{ right: 45%; }
+}
+/* Corazones pixel */
+.pixelHeart{
+    position:absolute;
+    font-size:20px;
+    animation:floatHeart 2s forwards ease-out;
+}
+
+@keyframes floatHeart{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-120px);opacity:0;}
+}
+
+#introCine{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    flex-direction:column;   /* 👈 IMPORTANTE */
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:2s ease;
+}
+.intro-text{
+    font-size:28px;
+    letter-spacing:3px;
+    text-align:center;
+    opacity:0;
+    transition:2s ease;
+    max-width:700px;
+    line-height:1.6;
+    text-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+.contenidoModal{
+    background:#fdf6e3;
+    color:#3a2c1a;
+    padding:40px;
+    border-radius:10px;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+@keyframes fadeConst{
+    from{opacity:0.05;}
+    to{opacity:0.2;}
+}
+
+.fade{
+    animation:filmFlash 0.5s ease;
+}
+
+@keyframes filmFlash{
+    0%{background:white;}
+    100%{background:black;}
+}
+</style>
+</head>
+<body>
+
+<div id="introCine">
+<div class="intro-text" id="introTexto"></div>
+<div id="pixelScene">
+    <img id="boy" src="boy.png">
+    <img id="girl" src="girl.png">
+    
+</div>
+</div>
+<div id="constelacion"></div>
+
+<canvas id="galaxy"></canvas>
+<div class="nebula"></div>
+<div class="nebula"></div>
+
+<section>
+<h1>Nuestra Historia Eterna ✨</h1>
+<div id="contador"></div>
+</section>
+
+<section>
+<div class="heart">❤️</div>
+<p>Desde el 6 de Septiembre del 2025</p>
+</section>
+
+<section>
+<h2>Meses de Nuestra Historia</h2>
+<div class="timeline" id="timeline"></div>
+<div class="letter" id="letter"></div>
+</section>
+
+<section>
+<h2>Mensajito secreto 🔐</h2>
+<input type="password" id="clave" placeholder="">
+<button onclick="verificarClave()">Abrir</button>
+</section>
+
+<div id="modalSecreto">
+<div class="contenidoModal">
+<span class="cerrarModal" onclick="cerrarModal()">✖</span>
+<h3>Muakk ✨</h3>
+<p>TE AMOOOOOOOOOOOOOOO MUCHOOOOOOOOOOOOOO, ENSERIO ME HACES MUY FELIZ NO TE VALLAS DE MI VIDA NUNCA, NO ES UN SECRETO PERO WAAAAAAAAAAAAAAAAAA TE AMO TE AMO TE AMO TE AMO TE AMO TE AMOOOOOOOOOOOOOOOOO,
+    QUEDATE CONMIGO SIEMPRE, SE MI PRINCESA TODA LA VIDA TE AMO TE AMO TE AMO TE AMOOOOOOOOOOOOOOOOO :3 (iba a poner otro cosito pero no pude asi que te exprese mi maximo amor :33)
+</p>
+<button onclick="cerrarModal()">Cerrar</button>
+</div>
+</div>
+
+<section>
+<h2>Cosas que Amo de Ti 💕</h2>
+
+<div class="love-container">
+
+    <div class="love-card" onclick="mostrarAmor(1)">
+        ✨ Tu Sonrisa
+    </div>
+
+    <div class="love-card" onclick="mostrarAmor(2)">
+        🌙 Tu Mirada
+    </div>
+
+    <div class="love-card" onclick="mostrarAmor(3)">
+        🎶 Tu Voz
+    </div>
+
+    <div class="love-card" onclick="mostrarAmor(4)">
+        💫 Tu Forma de Amar
+    </div>
+
+    <div class="love-card" onclick="mostrarAmor(5)">
+        🌹 Todo de Ti
+    </div>
+
+</div>
+
+<div id="amorTexto" class="love-text"></div>
+
+</section>
+
+<section>
+<h2>Juego de Nuestro Amor 💌</h2>
+
+<div class="quiz-box">
+    <p id="pregunta"></p>
+
+    <div class="quiz-buttons">
+        <button onclick="respuesta('a')">Opción A</button>
+        <button onclick="respuesta('b')">Opción B</button>
+    </div>
+
+    <p id="resultadoQuiz"></p>
+</div>
+
+</section>
+
+<script>
+
+
+/* GALAXIA */
+const canvas=document.getElementById("galaxy");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<250;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*1.5,
+        s:Math.random()*0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(st=>{
+        ctx.beginPath();
+        ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+        ctx.fill();
+        st.y+=st.s;
+        if(st.y>canvas.height) st.y=0;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+document.getElementById("constelacion").innerHTML="Emmi ✨ Y ✨ Alberto";
+
+function verificarClave(){
+    if(document.getElementById("clave").value==="0609"){
+        document.getElementById("modalSecreto").style.display="flex";
+    }else{
+        alert("Clave incorrecta 💔");
+    }
+}
+
+function cerrarModal(){
+    document.getElementById("modalSecreto").style.display="none";
+}
+let music;
+
+window.addEventListener("DOMContentLoaded", function(){
+    music = document.getElementById("bgMusic");
+});
+let isPlaying = false;
+let musicStarted = false;
+
+function toggleMusic(){
+
+    if(!musicStarted){
+        music.volume = 0;
+        music.play().then(()=>{
+            fadeIn();
+        }).catch(()=>{});
+        musicStarted = true;
+        isPlaying = true;
+        return;
+    }
+
+    if(isPlaying){
+        fadeOut();
+    }else{
+        fadeIn();
+    }
+}
+
+function fadeIn(){
+    music.play().catch(()=>{});
+    let fade = setInterval(()=>{
+        if(music.volume < 0.9){
+            music.volume += 0.05;
+        }else{
+            clearInterval(fade);
+        }
+    },200);
+    isPlaying = true;
+}
+
+function fadeOut(){
+    let fade = setInterval(()=>{
+        if(music.volume > 0.05){
+            music.volume -= 0.05;
+        }else{
+            clearInterval(fade);
+            music.pause();
+        }
+    },200);
+    isPlaying = false;
+}
+
+/* CONTADOR */
+const fechaInicio=new Date("2025-09-06T00:00:00");
+function actualizar(){
+    let ahora=new Date();
+    let diff=ahora-fechaInicio;
+    let dias=Math.floor(diff/(1000*60*60*24));
+    let meses=Math.floor(dias/30);
+    document.getElementById("contador").innerText=
+    meses+" meses y "+(dias%30)+" días juntos ❤️";
+}
+setInterval(actualizar,1000);
+actualizar();
+
+/* MAQUINA DE ESCRIBIR */
+function typeWriter(text,element){
+    element.innerHTML="";
+    let i=0;
+    function escribir(){
+        if(i<text.length){
+            element.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(escribir,40);
+        }
+    }
+    escribir();
+}
+
+function lluviaEstrellas(){
+    let intervalo = setInterval(()=>{
+        let star = document.createElement("div");
+        star.innerHTML = "✨";
+        star.style.position = "fixed";
+        star.style.left = Math.random()*100 + "vw";
+        star.style.top = "-20px";
+        star.style.fontSize = "18px";
+        star.style.opacity = 0.8;
+        star.style.pointerEvents = "none";
+        star.style.transition = "3s linear";
+
+        document.body.appendChild(star);
+
+        setTimeout(()=>{
+            star.style.top = "100vh";
+            star.style.opacity = 0;
+        },50);
+
+        setTimeout(()=>star.remove(),3000);
+
+    },300);
+
+    setTimeout(()=>clearInterval(intervalo),6000);
+}
+
+function abrirCarta(){
+
+    const sobre = document.querySelector(".sobre");
+    const carta = document.getElementById("cartaFinal");
+    const texto = document.getElementById("textoFinal");
+
+    // Oscurecer fondo ligeramente
+    document.body.style.transition = "1s";
+    document.body.style.background = "#000";
+
+    // Subir un poco la música si está activa
+    if(music && isPlaying){
+        let subir = setInterval(()=>{
+            if(music.volume < 1){
+                music.volume = Math.min(1, music.volume + 0.02);
+            }else{
+        clearInterval(subir);
+}
+        },200);
+    }
+
+    // Sonido suave
+    const click = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3");
+    click.volume = 0.3;
+    click.play();
+
+    sobre.style.opacity = 0;
+    setTimeout(()=>{ sobre.style.display = "none"; },600);
+
+    carta.style.display = "block";
+
+    setTimeout(()=>{
+        carta.style.transition = "1.2s";
+        carta.style.opacity = 1;
+        carta.style.transform = "translateY(0) scale(1.02)";
+
+        const mensaje = `
+Emmi…  
+
+La verdad estoy muy feliz de que estemos juntos, sin duda estar contigo es una de las mejores cosas del mundo,
+ te amo te amo te amo te amo,enserio disfruto cada dia de mi vida que estoy junto a ti, me gusta tu personalidad, sentimientos, fisico,
+ enserio todo de ti me encanta, te amo mi cielo.
+
+Amo cuando me llamas en el trabajo, lo mucho que me haces feliz, me haces reir y enserio me das tantas alegrias.
+Sin duda cuando te veo sonreir y mucho mejor cuando yo ocasiono aquella sonrisa me da tanta paz que enserio tengo miedo de que esto se arruine y esto me motiva mas a esforzarme a que esto no se acabe :3
+ enserio no me canso de decirte que te amo,bueno no soy bueno escribiendo cartas,cosa que siempre digo en todos mis intentos de cartas pero siempre pienso en lo feliz que te harian,quiero que esto funcione
+  quiero convivir contigo,quiero ser ir mucho mas alla contigo. Te amo te amo.
+
+Amo tus ojos cada que me miran solo a mi, amo tu ser, amo lo que me vas mostrando de ti cada dia, te amo demasiado. Felices 6 meses mi vida, te amo demasiado espero hayas disfrutado el regalo,es lo minimo que te mereces
+ por ser la chica mas maravillosa de todas,te amo mi vida :33 muakk
+        `;
+
+        typeWriter(mensaje, texto);
+
+        lluviaEstrellas();
+
+    },500);
+}
+
+function mostrarAmor(num){
+
+    const textos = {
+        1: "Amo tu sonrisa porque ilumina incluso mis días más oscuros.",
+        2: "Amo cómo me miras… como si el mundo desapareciera, es algo que me emociona.",
+        3: "Tu voz es mi sonido favorito, el único que me alegra en cada momento.",
+        4: "Amo la manera en que me amas… sincera, fuerte y hermosa, lo suficiente para que yo corresponda y me sienta amado por ti.",
+        5: "Y si tengo que resumirlo… amo cada pequeño detalle que te hace ser tú."
+    };
+
+    const box = document.getElementById("amorTexto");
+    box.style.display = "block";
+    box.style.opacity = 0;
+    box.style.transform = "translateY(20px)";
+
+    setTimeout(()=>{
+        box.style.transition = "0.8s";
+        box.style.opacity = 1;
+        box.style.transform = "translateY(0)";
+        typeWriter(textos[num], box);
+    },100);
+}
+/* EXPLOSIÓN ESTRELLAS */
+function explosion(){
+    for(let i=0;i<40;i++){
+        let star=document.createElement("div");
+        star.innerHTML="✨";
+        star.style.position="fixed";
+        star.style.left="50%";
+        star.style.top="50%";
+        star.style.fontSize="20px";
+        star.style.transform=`translate(${(Math.random()-0.5)*400}px,${(Math.random()-0.5)*400}px)`;
+        document.body.appendChild(star);
+        setTimeout(()=>star.remove(),1000);
+    }
+}
+
+const preguntas = [
+{
+pregunta: "¿Quién dijo 'te amo' primero? 💕",
+a: "Yo fui valiente 😌",
+b: "Tú lo dijiste primero 🥰",
+mensaje: "No importa quién lo dijo primero… lo importante es que lo seguimos diciendo."
+},
+{
+pregunta: "¿Qué somos tú y yo?",
+a: "Destino ✨",
+b: "Coincidencia 🌙",
+mensaje: "Siempre supe que eras destino."
+},
+{
+pregunta: "¿Cuánto tiempo quiero estar contigo?",
+a: "Mucho tiempo ❤️",
+b: "Toda la vida 💍",
+mensaje: "Exacto… toda la vida y más allá."
+}
+];
+
+let preguntaActual = 0;
+
+function cargarPregunta(){
+
+    if(preguntaActual >= preguntas.length){
+        mostrarFinal();
+        return;
+    }
+
+    const p = preguntas[preguntaActual];
+
+    document.getElementById("pregunta").innerText = p.pregunta;
+
+    const botones = document.querySelectorAll(".quiz-buttons button");
+    botones[0].innerText = p.a;
+    botones[1].innerText = p.b;
+
+    document.getElementById("resultadoQuiz").innerHTML = "";
+}
+
+function respuesta(){
+
+    const actual = preguntas[preguntaActual];
+    const resultado = document.getElementById("resultadoQuiz");
+
+    resultado.style.display="block";
+    typeWriter(actual.mensaje, resultado);
+
+    preguntaActual++;
+
+    setTimeout(()=>{
+        cargarPregunta();
+    },4000);
+}
+
+function mostrarFinal(){
+
+    const box = document.querySelector(".quiz-box");
+
+    box.innerHTML = `
+        <h3>✨ Última Pregunta ✨</h3>
+        <p>¿Quieres seguir escribiendo esta historia conmigo?</p>
+        <button onclick="finalRomantico()">Siempre ❤️</button>
+    `;
+}
+
+function finalRomantico(){
+
+    explosion();
+
+    document.querySelector(".quiz-box").innerHTML = `
+        <h2>Entonces sigamos siendo eternos ✨</h2>
+        <p>Gracias por estos 6 meses… y por todos los que vienen.</p>
+    `;
+}
+
+cargarPregunta();
+
+/* RECUERDOS */
+const recuerdos={
+1:{
+texto:"Nuestro primer mes fue realmente especial, nunca olvidare nuestros primeros besos en los que te ponias nerviosa y nos quedabamos hablando mientras tu hacias tareas :3 ✨",
+img:"mes1.png"
+},
+2:{
+texto:"Las risas comenzaron a sentirse eternas aquel mes, divirtiendonos y buscar tiempo para pasar juntos, sin duda me sigue gustando como el primer dia esto,te amo mi cielo.",
+img:"mes2.png"
+},
+3:{
+texto:"Aquí supe que era realmente especial, como resolviamos cada problema juntos, nos dabamos besos despues de cada discusión porque sabiamos que no podiamos dejarlo asi, comenzamos a ver series y a jugar mas y darnos mas momentos juntos a nosotros :3",
+img:"mes3.png"
+},
+4:{
+texto:"Durante este mes pasamos nuestra primera navidad y fin de año juntos, sin duda amare estos dias porque pudimos hacerlos especiales,jugamos con origamis y nunca faltaron las noches magicas de novios.",
+img:"mes4.png"
+},
+5:{
+texto:"No tengo muchas palabras para medir lo maravillosa que fue mi vida contigo, no existen palabras para expresarte lo mucho que te amo, este mes me enseñaste a amarte más vy tu aprendiste más de mi.",
+img:"mes5.png"
+},
+6:{
+texto:"6 meses… y mi corazón sigue amandote a ti, de la misma manera que el primer día no, porque es mucho más porque nunca dejo de enamorarme de ti,te amo mi princesa ❤️",
+img:"mes6.png"
+}
+};
+
+for(let i=1;i<=6;i++){
+    let m=document.createElement("div");
+    m.className="month";
+    m.innerText=i;
+    m.onclick=function(){
+    document.body.classList.add("fade");
+    setTimeout(()=>document.body.classList.remove("fade"),500);
+
+    let l=document.getElementById("letter");
+    l.style.display="block";
+
+    l.innerHTML = `
+        <p id="textoCarta"></p>
+        <div style="margin-top:20px;">
+            <img src="${recuerdos[i].img}" 
+            style="width:100%;border-radius:5px;box-shadow:0 0 20px rgba(0,0,0,0.4);">
+        </div>
+    `;
+
+    typeWriter(recuerdos[i].texto, document.getElementById("textoCarta"));
+
+    let polaroid=document.createElement("div");
+polaroid.className="polaroid";
+polaroid.style.top=Math.random()*70+"%";
+polaroid.style.left=Math.random()*80+"%";
+polaroid.innerHTML=`
+<img src="${recuerdos[i].img}" style="width:100%;">
+`;
+document.body.appendChild(polaroid);
+
+setTimeout(()=>polaroid.remove(),6000);
+
+    if(i==6) explosion();
+};
+    document.getElementById("timeline").appendChild(m);
+}
+
+document.addEventListener("mousemove",function(e){
+    let star=document.createElement("div");
+    star.innerHTML="✨";
+    star.style.position="fixed";
+    star.style.left=e.clientX+"px";
+    star.style.top=e.clientY+"px";
+    star.style.pointerEvents="none";
+    star.style.fontSize="12px";
+    document.body.appendChild(star);
+
+    setTimeout(()=>star.remove(),600);
+});
+
+/* INTRO CINEMATOGRÁFICA */
+
+const escenas = [
+"Holi my love espero te encuentres muy bien mi cielo hermosho❤️ ",
+"Hoy es un día especial para nosotros dos ¿Lo sabes? :3",
+"Hace 6 meses empezamos a escribir una hermosa historia de amor que espero que no se acabe nunca…💞",
+"",
+"Asi que esto es para ti... disfrutalo mi vida💖"
+];
+let escenaActual = 0;
+const intro = document.getElementById("introCine");
+const introTexto = document.getElementById("introTexto");
+
+const boy = document.getElementById("boy");
+const girl = document.getElementById("girl");
+
+boy.classList.add("jump");
+girl.classList.add("jump");
+
+function mostrarEscena(){
+
+    if(escenaActual >= escenas.length){
+        finalizarIntro();
+        return;
+    }
+
+    introTexto.innerText = escenas[escenaActual];
+    introTexto.style.opacity = 1;
+
+    // 🔥 CUANDO APARECE EL NOMBRE
+    if(escenas[escenaActual] === "Asi que esto es para ti... disfrutalo mi vida💖"){
+
+        setTimeout(()=>{
+            boy.classList.remove("jump");
+            girl.classList.remove("jump");
+
+            boy.classList.add("walkBoy");
+            girl.classList.add("walkGirl");
+
+            setTimeout(()=>{
+                boy.src = "abrazo.png";
+                boy.classList.add("abrazo");
+                girl.style.display = "none";
+                
+            },2000);
+
+        },1000);
+    }
+
+    setTimeout(()=>{
+        introTexto.style.opacity = 0;
+        escenaActual++;
+        setTimeout(mostrarEscena,2000);
+    },3000);
+}
+
+function finalizarIntro(){
+    intro.style.opacity = 0;
+
+    setTimeout(()=>{
+        intro.style.display = "none";
+        document.body.classList.remove("oculto");
+        toggleMusic();
+    },2000);
+}
+window.addEventListener("load", ()=>{
+    setTimeout(mostrarEscena,1000);
+});
+
+function lanzarCorazones(){
+
+    const scene = document.getElementById("pixelScene");
+
+    let intervalo = setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "pixelHeart";
+        heart.style.left = "50%";
+        heart.style.bottom = "120px";
+        scene.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),2000);
+
+    },200);
+
+    setTimeout(()=>clearInterval(intervalo),2000);
+}
+
+function mensajeAmor(){
+
+explosion();
+
+let box = document.createElement("div");
+box.className="love-text";
+box.style.display="block";
+box.innerText="Yo también te extraño mi amor ❤️ Siempre estoy contigo, incluso cuando no estoy cerca.";
+
+document.body.appendChild(box);
+
+setTimeout(()=>{
+box.remove();
+},5000);
+
+}
+
+</script>
+
+<section>
+
+<h2>Cuando me extrañes 💌</h2>
+
+<p>Si alguna vez me extrañas mucho...</p>
+
+<button onclick="avisarQueMeExtraña()">
+Te extraño ❤️
+</button>
+
+</section>
+
+<section>
+
+<h2>Conversación random :v 💬</h2>
+
+<div class="chat-box">
+
+<div class="msg alberto">
+<b>Alberto:</b> Holaaaa baby
+</div>
+
+<div class="msg emmi">
+<b>Emmi:</b> Holaaa :3
+</div>
+
+<div class="msg alberto">
+<b>Alberto:</b> Y si nos casamos?
+</div>
+
+<div class="msg emmi">
+<b>Emmi:</b> Carepoto 
+</div>
+
+<div class="msg alberto">
+<b>Alberto:</b> Te amo mi vida :33
+</div>
+
+<div class="msg emmi">
+<b>Emmi:</b> Yo te amo más :3
+</div>
+
+<div class="msg alberto">
+<b>Alberto:</b> Nose a quien se le ocurre crear un chat en el regalo de su novia :v
+</div>
+
+<div class="msg emmi">
+<b>Emmi:</b> Al precioso de mi novio ❤️
+</div>
+
+
+<div class="msg alberto">
+<b>Alberto:</b> Ey mi cielo,espero te este gustando el regalo :3,disfrute mucho haciendolo,sin duda te mereces lo mejor :3
+</div>
+
+<div class="msg emmi">
+<b>Emmi:</b> Mucho texto,un rapidin?
+</div>
+
+
+<div class="msg alberto">
+<b>Alberto:</b> D:
+</div>
+
+
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Nuestras Canciones 🎶</h2>
+
+<p>Estas canciones siempre me recuerdan a ti ❤️</p>
+
+<div class="playlist">
+
+<div class="playlist">
+
+<div class="playlist">
+
+<div class="playlist">
+
+
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0tgVpDi06FyKpA1z0VMD4v?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0z5yLgBmAtaylDYrgwzlpH?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/18oQLJiOo9kxjaIxpI0qTT?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+</div>
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1A1xTBtNnJ09JNINiLjdOK?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5I0aHj2JSQpoxSQnh3XcjO?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/072yPZOZLx9HmR3pdEhNwn?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1ih8OCS4EmDtSL3Do0tWIp?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1rVPV7us0kW0mXBgoNKAYK?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2JnhaRQzg4RPJ22QDIB5RE?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+
+</div>
+
+</section>
+
+<section>
+<h2>Una Carta Para Ti 💌</h2>
+
+<div class="carta-container">
+
+    <div class="sobre" onclick="abrirCarta()">
+        <div class="sello">❤️</div>
+        <p>Toca para abrir</p>
+    </div>
+
+    <div class="carta-final" id="cartaFinal">
+        <p id="textoFinal"></p>
+    </div>
+
+</div>
+</section>
+
+<audio id="bgMusic" loop>
+<source src="you.mp3" type="audio/mpeg">
+</audio>
+
+<div style="position:fixed;bottom:20px;right:20px;">
+<button onclick="toggleMusic()">🎶 Música</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+emailjs.init("a4kv8WMQ7KnxBJevg");
+})();
+
+function avisarQueMeExtraña(){
+
+emailjs.send("service_heo64dp","template_a1gs8kk",{
+mensaje:"Emmi presionó el botón porque te extraña ❤️",
+hora:new Date().toLocaleString()
+})
+
+.then(function(response){
+console.log("Correo enviado", response);
+alert("Mensaje enviado 💌");
+},
+
+function(error){
+console.log("Error", error);
+});
+
+}
+</script>
+</body>
+</html>
